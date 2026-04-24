@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium VPN Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --vless-color: #b14bf4;
+            --text-main: #ffffff;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(79, 172, 254, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(177, 75, 244, 0.15), transparent 25%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            box-shadow: 0 0 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .brand-info h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-info p {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .badge-pro {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #000;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(246, 211, 101, 0.4);
+        }
+
+        .usage-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-greeting {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .user-greeting span {
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .data-stats {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .data-stats h2 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .data-stats p {
+            color: var(--text-muted);
+            font-size: 14px;
+            padding-bottom: 4px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%; /* JS ကနေ တွက်ထည့်ပေးမယ် */
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+            transition: width 1s ease-in-out;
+        }
+
+        .expiry {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .expiry span {
+            color: #f6d365;
+            font-weight: 600;
+        }
+
+        .keys-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn i {
+            font-size: 20px;
+        }
+
+        .btn-outline {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: translateY(-2px);
+        }
+
+        .btn-vless {
+            background: linear-gradient(135deg, rgba(177, 75, 244, 0.1), rgba(255, 8, 68, 0.1));
+            border: 1px solid rgba(177, 75, 244, 0.3);
+        }
+
+        .btn-vless:hover {
+            background: linear-gradient(135deg, var(--vless-color), #ff0844);
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .server-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .server-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .server-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .server-item.active {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .server-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .flag {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .server-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .server-details p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .server-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ping {
+            font-size: 12px;
+            color: #2ecc71;
+            font-weight: 600;
+        }
+
+        .check-circle {
+            color: var(--card-border);
+            font-size: 18px;
+        }
+
+        .server-item.active .check-circle {
+            color: var(--primary);
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #2ecc71;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="brand">
+                <div class="logo"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="brand-info">
+                    <h1>Nexus Premium</h1>
+                    <p>SECURE VPN</p>
+                </div>
+            </div>
+            <div class="badge-pro">PRO</div>
+        </div>
+
+        <div class="usage-card">
+            <div class="user-greeting">Welcome back, <span id="userNameDisplay">Loading...</span></div>
+            <div class="data-stats">
+                <h2 id="dataUsageDisplay">0.00</h2>
+                <p>GB / <span id="dataLimitDisplay">0</span> GB</p>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar" id="usageProgressBar"></div>
+            </div>
+            <div class="expiry">
+                <div><i class="fa-regular fa-calendar"></i> Expires On</div>
+                <span id="expiryDateDisplay">----/--/--</span>
+            </div>
+        </div>
+
+        <h3 class="section-title">Access Keys</h3>
+        <div class="keys-section">
+            <button class="btn btn-outline" id="btnOutline" onclick="copyKey('outline')">
+                <i class="fa-solid fa-key"></i>
+                Copy Outline
+            </button>
+            <button class="btn btn-vless" id="btnVless" onclick="copyKey('vless')">
+                <i class="fa-solid fa-link"></i>
+                Copy Vless
+            </button>
+        </div>
+
+        <h3 class="section-title">Available Servers</h3>
+        <div class="server-list">
+            <div class="server-item active" onclick="selectServer(this)">
+                <div class="server-info">
+                    <div class="flag">🇸🇬</div>
+                    <div class="server-details">
+                        <h4>Singapore VIP - 01</h4>
+                        <p><i class="fa-solid fa-users"></i> 3 Users Online</p>
+                    </div>
+                </div>
+                <div class="server-status">
+                    <span class="ping">2 ms</span>
+                    <i class="fa-solid fa-circle-check check-circle"></i>
+                </div>
+            </div>
+
+            <div class="server-item" onclick="selectServer(this)">
+                <div class="server-info">
+                    <div class="flag">🇸🇬</div>
+                    <div class="server-details">
+                        <h4>Singapore VIP - 02</h4>
+                        <p><i class="fa-solid fa-users"></i> 8 Users Online</p>
+                    </div>
+                </div>
+                <div class="server-status">
+                    <span class="ping">4 ms</span>
+                    <i class="fa-regular fa-circle-check check-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Key Copied Successfully!</div>
+
+    <script>
+        // Backend API နဲ့ ချိတ်ဆက်ပြီး Customer Data ယူမယ့် Function
+        async function fetchUserData(username) {
+            try {
+                // Backend Server URL (Replit မှာ တင်ရင် Replit Link ကို ပြောင်းထည့်ပါ)
+                const response = await fetch(`http://localhost:3000/api/user/${username}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    // HTML ထဲက ID တွေကိုရှာပြီး Data အစားထိုးထည့်ခြင်း
+                    document.getElementById('userNameDisplay').innerText = data.username;
+                    document.getElementById('dataUsageDisplay').innerText = data.dataUsage;
+                    document.getElementById('dataLimitDisplay').innerText = data.dataLimit;
+                    document.getElementById('expiryDateDisplay').innerText = data.expiryDate;
+                    
+                    // Progress Bar ရာခိုင်နှုန်းတွက်ချက်ခြင်း
+                    const percentage = (data.dataUsage / data.dataLimit) * 100;
+                    document.getElementById('usageProgressBar').style.width = `${percentage}%`;
+
+                    // Button တွေထဲမှာ Key အစစ်ကို သိမ်းထားခြင်း
+                    document.getElementById('btnOutline').setAttribute('data-key', data.outlineKey);
+                    document.getElementById('btnVless').setAttribute('data-key', data.vlessKey);
+                } else {
+                    console.error("Error from server:", data.error);
+                }
+            } catch (error) {
+                console.error("Failed to fetch data. Make sure backend is running.", error);
+            }
+        }
+
+        // Key တွေကို Copy ကူးမယ့် Function
+        function copyKey(type) {
+            let keyToCopy = "";
+            
+            if (type === 'outline') {
+                keyToCopy = document.getElementById('btnOutline').getAttribute('data-key');
+            } else if (type === 'vless') {
+                keyToCopy = document.getElementById('btnVless').getAttribute('data-key');
+            }
+
+            if (keyToCopy) {
+                navigator.clipboard.writeText(keyToCopy).then(() => {
+                    showToast(`${type.toUpperCase()} Key Copied!`);
+                }).catch(err => {
+                    console.error('Failed to copy!', err);
+                });
+            } else {
+                showToast("Key not found! Please wait.");
+            }
+        }
+
+        // Notification ပြမယ့် Function
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Server ရွေးချယ်မှု ပြောင်းလဲတဲ့ Function
+        function selectServer(element) {
+            document.querySelectorAll('.server-item').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('.check-circle').classList.remove('fa-solid');
+                item.querySelector('.check-circle').classList.add('fa-regular');
+            });
+
+            element.classList.add('active');
+            element.querySelector('.check-circle').classList.remove('fa-regular');
+            element.querySelector('.check-circle').classList.add('fa-solid');
+        }
+
+        // Webpage ပွင့်တာနဲ့ Data လှမ်းယူမယ်
+        window.onload = () => {
+            fetchUserData("FREE5"); // Username "FREE5" ရဲ့ Data ကို Database ကနေ လှမ်းခေါ်မယ်
+        };
+    </script>
+</body>
+</html>
